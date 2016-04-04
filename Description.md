@@ -2,8 +2,9 @@ You will implement a simplified version of the MapReduce framework. Note that yo
 
 In the simplified MapReduce framework (illustrated in Figure 1), there are only two stages: Map and Reduce. We will call the individual threads carrying out Map and Reduce “mappers” and “reducers,” respectively. 
 
-**The mappers will read from an input file and produce key-value pairs to use as input for the reducer. **
-**The single reducer will consume these key-value pairs and write its results to an output file. **
+**The mappers will read from an input file and produce key-value pairs to use as input for the reducer.** 
+
+**The single reducer will consume these key-value pairs and write its results to an output file.**
 
 The application will provide you with functions “Map” and “Reduce” to be executed in each stage, and your code will create a thread for each mapper and one for the reducer and run them concurrently. Each mapper thread will share a separate buffer with the reducer for transferring data between stages, and you will need to be sure to synchronize their access to this shared data.
 
