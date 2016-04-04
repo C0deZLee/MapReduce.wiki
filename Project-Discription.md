@@ -1,6 +1,12 @@
 # Purpose and Background
 This project is designed to give you experience in writing multi-threaded systems by implementing a simplified “MapReduce” framework. The end product will be a base on which a variety of different parallel computations can be run, including a parallel version of the word-counting application.
-Many commonly occurring data processing tasks can be expressed as “feed-forward sequences” of stages wherein: (i) the first stage s1 reads inputs from one or more files, (ii) stage sk (1 ≤ k ≤ n) applies some transformation upon its input to create an intermediate output which serves as the input for sk+1, and (iii) the last stage sn writes the final output to one or more files. Furthermore, very often individual stages are highly parallelizable (offering the user an effective knob for using available machines/resources for performance improvements). Consider how the following two popular tasks can be programmed to fit this basic structure:
+Many commonly occurring data processing tasks can be expressed as “feed-forward sequences” of stages wherein: 
+
+1. the first stage s1 reads inputs from one or more files, 
+2. stage sk (1 ≤ k ≤ n) applies some transformation upon its input to create an intermediate output which serves as the input for sk+1, and 
+3. the last stage sn writes the final output to one or more files. 
+
+Furthermore, very often individual stages are highly parallelizable (offering the user an effective knob for using available machines/resources for performance improvements). Consider how the following two popular tasks can be programmed to fit this basic structure:
 
 * wordcount: The first stage reads individual words and produces key-value pairs of the form (word, 1). The second stage consumes these, groups them by key, and sums up the counts in each group to produce the final output. Notice how the first stage can be parallelized (very similar to what you did in P2).
 
