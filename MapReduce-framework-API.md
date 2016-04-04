@@ -1,6 +1,7 @@
 # Provided 
 
-* map(mr, infd, id, nmaps): 
+## map(mr, infd, id, nmaps): 
+
     * Implements the application’s Map function, which will be run in parallel using the number of mapper threads specified in mr_create. 
     * Returns 0 to indicate success and nonzero to indicate failure
     * params: 
@@ -9,13 +10,14 @@
         * a unique mapper ID from 0 to one less than the number of mapper threads
         * the total number of mapper threads being used
 
-* reduce(mr, outfd, nmaps): 
+## reduce(mr, outfd, nmaps): 
     * Implements the application’s Reduce function. 
     * Returns 0 to indicate success and nonzero to indicate failure
     * params: 
         * a pointer to your MapReduce structure
         * a file descriptor that can be used to write output
         * the number of mapper threads being used
+
 # Need Implement 
 
 * mr_create(mapfn, reducefn, threads): 
